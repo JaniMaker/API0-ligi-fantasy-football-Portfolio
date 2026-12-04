@@ -2,7 +2,7 @@
 import pytest
 from datetime import date
 
-import crud
+import chapter3.crud as crud
 from chapter3.database import SessionLocal
 
 # use a test date of 4/1/2024 to test the min_last_changed_date.
