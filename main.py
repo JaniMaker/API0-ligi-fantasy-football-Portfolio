@@ -1,4 +1,4 @@
-"""FastAPI program - Chapter 5"""
+"""Główny plik API"""
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlalchemy.orm import Session
