@@ -1,10 +1,12 @@
 import httpx
-import chapter7.sdk.src.swcpy.swc_config as config
-from .schemas import League, Team, Player, Performance, Counts
+from . import swc_config as config
+from .schemas.schemas import League, Team, Player, Performance, Counts
 from typing import List
 import backoff
 import logging
 logger = logging.getLogger(__name__)
+
+
 
 class SWCClient:
     """Interacts with the Sports World Central API.
@@ -28,8 +30,7 @@ class SWCClient:
     GET_COUNTS_ENDPOINT = "/v0/counts/"
 
     BULK_FILE_BASE_URL = (
-        "https://raw.githubusercontent.com/[github ID]"
-        + "/portfolio-project/main/bulk/"
+         "https://raw.githubusercontent.com/janimaker/api0_ligi_fantasy_football_portfolio/main/bulk/"
     )
 
 

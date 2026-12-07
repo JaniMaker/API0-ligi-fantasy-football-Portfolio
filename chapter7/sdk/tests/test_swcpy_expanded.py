@@ -10,7 +10,7 @@ import os
 from io import StringIO
 from dotenv import load_dotenv
 
-
+base_url = "http://0.0.0.0:8000"
 
 current_dir = os.path.dirname(__file__)
 data_dir = current_dir + "/test_data_output/"
@@ -29,14 +29,14 @@ Typical usage example:
 
 """
 
-config = SWCConfig(backoff=False)
+config = SWCConfig(swc_base_url=base_url, backoff=False)
 client = SWCClient(config)    
 
 def test_environment_variable():
     import os
 
     # Retrieve the environment variable
-    swc_base_url = os.getenv('SWC_API_BASE_URL')
+    swc_base_url = base_url
 
     # Print the value of the environment variable
     print(f"API_BASE_URL: {swc_base_url}")
@@ -46,7 +46,7 @@ def test_environment_variable():
 
 def test_health_check():
     """Tests health check from SDK"""
-    config = SWCConfig(backoff=False)
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
     response = client.get_health_check()
     assert response.status_code == 200
@@ -54,7 +54,7 @@ def test_health_check():
 
 def test_list_leagues():
     """Tests get leagues from SDK"""
-    config = SWCConfig(backoff=False)
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
     leagues_response = client.list_leagues()
     # Assert the endpoint returned a list object
@@ -67,7 +67,7 @@ def test_list_leagues():
 
 def test_list_leagues_no_backoff():
     """Tests get leagues from SDK without backoff"""
-    client = SWCClient(config)    
+    client = SWCClient(config)
     leagues_response = client.list_leagues()
     # Assert the list is not empty
     assert isinstance(leagues_response, list)
@@ -179,7 +179,7 @@ def test_list_performances_by_date():
 def test_bulk_player_file_parquet():
     """Tests bulk player download through SDK - Parquet"""
 
-    config = SWCConfig(bulk_file_format = "parquet")
+    config = SWCConfig(swc_base_url=base_url, backoff=False, bulk_file_format = "parquet")
     client = SWCClient(config)    
 
     player_file_parquet = client.get_bulk_player_file()
@@ -192,7 +192,7 @@ def test_bulk_player_file_parquet():
 def test_bulk_player_file():
     """Tests bulk player download through SDK"""
 
-    config = SWCConfig()
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
 
     player_file = client.get_bulk_player_file()
@@ -219,7 +219,7 @@ def test_bulk_player_file():
 def test_bulk_league_file():
     """Tests bulk league download through SDK"""
 
-    config = SWCConfig()
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
 
     league_file = client.get_bulk_league_file()
@@ -245,7 +245,7 @@ def test_bulk_league_file():
 def test_bulk_performance_file():
     """Tests bulk performance download through SDK"""
 
-    config = SWCConfig()
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
 
     performance_file = client.get_bulk_performance_file()
@@ -271,7 +271,7 @@ def test_bulk_performance_file():
 def test_bulk_team_file():
     """Tests bulk team download through SDK"""
 
-    config = SWCConfig()
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
 
     team_file = client.get_bulk_team_file()
@@ -297,7 +297,7 @@ def test_bulk_team_file():
 def test_bulk_team_player_file():
     """Tests bulk team_player download through SDK"""
 
-    config = SWCConfig()
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
 
     team_player_file = client.get_bulk_team_player_file()

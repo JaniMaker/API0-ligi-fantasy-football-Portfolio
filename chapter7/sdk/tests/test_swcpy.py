@@ -5,10 +5,12 @@ from swcpy.schemas import League, Team, Player, Performance
 from io import BytesIO 
 import pyarrow.parquet as pq 
 import pandas as pd 
+
+base_url="http://0.0.0.0:8000"
  
 def test_health_check(): 
     """Tests health check from SDK"""
-    config = SWCConfig(swc_base_url="http://0.0.0.0:8000",backoff=False)
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     #config = SWCConfig(backoff=False)
     client = SWCClient(config)    
     response = client.get_health_check()
@@ -17,7 +19,7 @@ def test_health_check():
 
 def test_list_leagues(): 
     """Tests get leagues from SDK"""
-    config = SWCConfig(swc_base_url="http://0.0.0.0:8000",backoff=False)
+    config = SWCConfig(swc_base_url=base_url, backoff=False)
     client = SWCClient(config)    
     leagues_response = client.list_leagues()
     # Assert the endpoint returned a list object
@@ -31,7 +33,7 @@ def test_list_leagues():
 def test_bulk_player_file_parquet(): 
     """Tests bulk player download through SDK - Parquet"""
 
-    config = SWCConfig(bulk_file_format = "parquet") 
+    config = SWCConfig(swc_base_url=base_url, backoff=False, bulk_file_format = "parquet") 
     client = SWCClient(config)    
 
     player_file_parquet = client.get_bulk_player_file()
