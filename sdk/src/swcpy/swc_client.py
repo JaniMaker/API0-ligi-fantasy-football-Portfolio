@@ -1,5 +1,5 @@
 import httpx
-from . import swc_config as config
+from ....r7_sdk.sdk.src.swcpy import swc_config as config
 from .schemas.schemas import League, Team, Player, Performance, Counts
 from typing import List
 import backoff
