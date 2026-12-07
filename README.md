@@ -1,4 +1,4 @@
-## Opis projektu
+# Opis projektu
 Zbudowanie interfejsu REST API ligi fantasy football z użyciem Pythona oraz FastAPI:
 - Implementacja struktury bazy danych SQLite 3, jej reprezentacja w języku Python - model SQLAlchemy oraz sformułowanie zapytań do bazy danych.
 - Zbudowanie interfejsu API.

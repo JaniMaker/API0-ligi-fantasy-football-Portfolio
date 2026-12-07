@@ -1,6 +1,6 @@
 # PL
 # Dokumentacja interfejsu API Fantasy Football SportsWorldCentral (SWC)
-Dziękujemy za korzystanie z interfejsu API SportsWorldCentral. To kompleksowe rozwiązanie dostępu do danych z naszej strony fantasy football, **www.sportsworldcentral.com**.
+Dziękujemy za korzystanie z interfejsu API SportsWorldCentral. To kompleksowe rozwiązanie dostępu do danych z naszej strony fantasy football, które można w przyszłości umieścić na stronie internetowej np. www.sportsworldcentral.com.
 
 ## Spis treści
 - [Public API](#public-api)
@@ -63,15 +63,15 @@ with httpx.Client(base_url=self.swc_base_url) as client:
 ```
 
 ## Zestaw narzędzi programistycznych (SDK)
-Jeśli korzystasz z języka Python, możesz użyć zestawu PySWC SDK do komunikacji z naszym interfejsem API. Pełne informacje znajdziesz [tutaj](sdk/README.md).
+Jeśli korzystasz z języka Python, możesz użyć zestawu PySWC SDK do komunikacji z naszym interfejsem API. Pełne informacje znajdziesz [tutaj](opis_sdk.md).
+
 
 
 # ANG
 
 # Sports World Central(SWC) Fantasy Football API Documentation
 
-Thanks for using the Sports World Central API. This is your one-stop-shop for accessing data from our fantasy football website, www.sportsworldcentral.com.
-
+Thanks for using the Sports World Central API. This is your one-stop-shop for accessing data from our fantasy football website.
 
 ## Table of Contents
 
@@ -135,4 +135,4 @@ with httpx.Client(base_url=self.swc_base_url) as client:
 
 ## Software Development Kit (SDK)
 
-If you are a Python user, you can use the PySWC SDK to interact with our API. Full information is available [here](sdk/README.md).
+If you are a Python user, you can use the PySWC SDK to interact with our API. Full information is available [here](opis_sdk.md).
